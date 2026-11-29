@@ -1,0 +1,11 @@
+{
+  "name": "makefun-budget-site",
+  "version": "1.0.0",
+  "description": "A simple household budget calculator built with pure Node.js (Node 22) using only the http module. No npm installs required.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "MIT"
+}

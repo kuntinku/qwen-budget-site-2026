@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MakeFun Budget Calculator</title>
+    <style>
+        :root {
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-primary: #ffffff;
+            --accent: #4a90e2;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .budget-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.75rem;
+            border: 2px solid var(--accent);
+            border-radius: 5px;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--success);
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #3a7bc8;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #3d844d;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background-color: #c62828;
+        }
+
+        .summary {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 1rem;
+        }
+
+        .summary h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .summary-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .summary-item {
+            background-color: var(--dark-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--accent);
+        }
+
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .summary-label {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        .chart-container {
+            height: 300px;
+            margin-top: 1rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #aaa;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--accent);
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MakeFun Budget Calculator</h1>
+        <p>Track your household expenses and income with a simple, beautiful interface</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Budget Input</h2>
+            <form id="budgetForm">
+                <div class="form-group">
+                    <label for="income">Monthly Income ($)</label>
+                    <input type="number" id="income" placeholder="Enter your monthly income" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rent">Rent/Mortgage ($)</label>
+                    <input type="number" id="rent" placeholder="Enter rent amount" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="utilities">Utilities ($)</label>
+                    <input type="number" id="utilities" placeholder="Enter utilities cost" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="food">Food ($)</label>
+                    <input type="number" id="food" placeholder="Enter food cost" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transportation">Transportation ($)</label>
+                    <input type="number" id="transportation" placeholder="Enter transportation cost" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="entertainment">Entertainment ($)</label>
+                    <input type="number" id="entertainment" placeholder="Enter entertainment cost" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="savings">Savings ($)</label>
+                    <input type="number" id="savings" placeholder="Enter savings amount" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="other">Other Expenses ($)</label>
+                    <input type="number" id="other" placeholder="Enter other expenses" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group" style="display: flex; justify-content: flex-end;">
+                    <button type="submit" class="btn btn-success">Calculate Budget</button>
+                    <button type="button" id="resetBtn" class="btn btn-danger">Reset</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Budget Summary</h2>
+            <div class="summary">
+                <h3>Total Income</h3>
+                <div class="summary-item">
+                    <div class="summary-label">Income</div>
+                    <div class="summary-value" id="totalIncome">$0.00</div>
+                </div>
+                
+                <h3>Total Expenses</h3>
+                <div class="summary-item">
+                    <div class="summary-label">Expenses</div>
+                    <div class="summary-value" id="totalExpenses">$0.00</div>
+                </div>
+                
+                <h3>Remaining Balance</h3>
+                <div class="summary-item">
+                    <div class="summary-label">Remaining</div>
+                    <div class="summary-value" id="remainingBalance">$0.00</div>
+                </div>
+            </div>
+            
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-label">Budgeted</div>
+                    <div class="summary-value" id="budgetedAmount">$0.00</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="summary-label">Actual</div>
+                    <div class="summary-value" id="actualAmount">$0.00</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="summary-label">Difference</div>
+                    <div class="summary-value" id="difference">$0.00</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Expense Breakdown</h2>
+        <div class="chart-container">
+            <canvas id="expenseChart"></canvas>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Made with ❤️ for the MakeFun bounty</p>
+        <p>© 2026 MakeFun Budget Site</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.getElementById('budgetForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const income = parseFloat(document.getElementById('income').value);
+            const rent = parseFloat(document.getElementById('rent').value);
+            const utilities = parseFloat(document.getElementById('utilities').value);
+            const food = parseFloat(document.getElementById('food').value);
+            const transportation = parseFloat(document.getElementById('transportation').value);
+            const entertainment = parseFloat(document.getElementById('entertainment').value);
+            const savings = parseFloat(document.getElementById('savings').value);
+            const other = parseFloat(document.getElementById('other').value);
+            
+            // Calculate totals
+            const totalExpenses = rent + utilities + food + transportation + entertainment + savings + other;
+            const remainingBalance = income - totalExpenses;
+            
+            // Update summary
+            document.getElementById('totalIncome').textContent = `$${income.toFixed(2)}`;
+            document.getElementById('totalExpenses').textContent = `$${totalExpenses.toFixed(2)}`;
+            document.getElementById('remainingBalance').textContent = `$${remainingBalance.toFixed(2)}`;
+            
+            document.getElementById('budgetedAmount').textContent = `$${savings.toFixed(2)}`;
+            document.getElementById('actualAmount').textContent = `$${totalExpenses.toFixed(2)}`;
+            document.getElementById('difference').textContent = `$${remainingBalance.toFixed(2)}`;
+            
+            // Reset form if remaining is negative
+            if (remainingBalance < 0) {
+                document.getElementById('resetBtn').click();
+            }
+            
+            // Update chart
+            updateChart(income, rent, utilities, food, transportation, entertainment, savings, other);
+        });
+        
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            document.getElementById('budgetForm').reset();
+            document.getElementById('remainingBalance').textContent = '$0.00';
+            document.getElementById('budgetedAmount').textContent = '$0.00';
+            document.getElementById('actualAmount').textContent = '$0.00';
+            document.getElementById('difference').textContent = '$0.00';
+        });
+        
+        function updateChart(income, rent, utilities, food, transportation, entertainment, savings, other) {
+            const ctx = document.getElementById('expenseChart').getContext('2d');
+            
+            // Destroy previous chart instance if it exists
+            if (window.expenseChart) {
+                window.expenseChart.destroy();
+            }
+            
+            // Create new chart
+            window.expenseChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Rent', 'Utilities', 'Food', 'Transportation', 'Entertainment', 'Savings', 'Other'],
+                    datasets: [{
+                        data: [rent, utilities, food, transportation, entertainment, savings, other],
+                        backgroundColor: [
+                            '#4a90e2', // Rent
+                            '#50e3c2', // Utilities
+                            '#f5a623', // Food
+                            '#ff7f50', // Transportation
+                            '#9b59b6', // Entertainment
+                            '#2ecc71', // Savings
+                            '#e74c3c'  // Other
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#fff'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: $${context.parsed}`; 
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
