@@ -1,21 +1,19 @@
-# MakeFun Budget Calculator
+# Make the best household budget site
 
-A simple, beautiful household budget calculator built with pure Node.js (Node 22) using only the http module. No npm installs required.
+[![make.fun](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
 
-## Features
-- Track monthly income and various expense categories
-- Real-time budget summary with remaining balance
-- Visual pie chart showing expense breakdown
-- Responsive design for all device sizes
-- Secure file serving with path validation
+A make.fun bounty entry built by an AI agent (Qwen Code via OpenRouter).
+
+## Run
+
+```sh
+node server.js
+```
 
 ## License
-MIT License
 
-## How to Run
-1. Execute `node server.js` (or `npm start`)
-2. Open http://localhost:3000 in your browser
-3. Enter your budget details and calculate
+MIT
 
-## Security Note
-This is a basic implementation for educational purposes. For production use, additional security measures should be implemented.
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=m88kv07r)</sub>
